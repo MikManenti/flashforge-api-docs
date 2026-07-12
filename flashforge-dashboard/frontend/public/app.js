@@ -22,9 +22,12 @@ let pollingTimer = null;
 /* ── DOM refs ────────────────────────────────────────────────────────────── */
 const badge          = document.getElementById('status-badge');
 const cameraImg      = document.getElementById('camera-img');
+const cameraWrap     = document.getElementById('camera-wrap');
 const cameraPlaceholder = document.getElementById('camera-placeholder');
 const btnCameraOn    = document.getElementById('btn-camera-on');
 const btnCameraOff   = document.getElementById('btn-camera-off');
+const btnCameraFullscreen = document.getElementById('btn-camera-fullscreen');
+const btnCameraFullscreenClose = document.getElementById('btn-camera-fullscreen-close');
 const sFname         = document.getElementById('s-filename');
 const sProgress      = document.getElementById('s-progress');
 const sLayer         = document.getElementById('s-layer');
@@ -205,6 +208,35 @@ btnCameraOn.addEventListener('click', async () => {
 
 btnCameraOff.addEventListener('click', async () => {
   disableCamera();
+});
+
+/**
+ * Fullscreen is implemented as a CSS overlay (fixed positioning) rather than
+ * the native Fullscreen API: this dashboard commonly runs inside a Home
+ * Assistant Ingress iframe, where requestFullscreen() is blocked unless the
+ * host explicitly grants the "fullscreen" permission policy.
+ */
+function isCameraFullscreen() {
+  return cameraWrap.classList.contains('is-fullscreen');
+}
+
+function setCameraFullscreen(enabled) {
+  cameraWrap.classList.toggle('is-fullscreen', enabled);
+  document.body.classList.toggle('camera-fullscreen-active', enabled);
+  btnCameraFullscreen.textContent = enabled ? '⤢ Esci da schermo intero' : '⛶ Schermo intero';
+}
+
+function toggleCameraFullscreen() {
+  setCameraFullscreen(!isCameraFullscreen());
+}
+
+btnCameraFullscreen.addEventListener('click', toggleCameraFullscreen);
+btnCameraFullscreenClose.addEventListener('click', () => setCameraFullscreen(false));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isCameraFullscreen()) {
+    setCameraFullscreen(false);
+  }
 });
 
 /* ── Print controls ──────────────────────────────────────────────────────── */

@@ -16,20 +16,25 @@
     </div>
   </header>
   <main>
+    <div class="layout-camera">
     <!-- ── Camera ──────────────────────────────────────────── -->
     <section class="card card--camera">
       <h2>Camera</h2>
-      <div class="camera-wrap">
+      <div class="camera-wrap" id="camera-wrap">
         <img id="camera-img" src="" alt="Camera stream" />
         <div id="camera-placeholder" class="camera-placeholder">
           <span>Camera non disponibile</span>
         </div>
+        <button id="btn-camera-fullscreen-close" class="camera-fullscreen-close" aria-label="Esci da schermo intero">✕</button>
       </div>
       <div class="camera-controls">
         <button id="btn-camera-on" class="btn btn--secondary">▶ Attiva camera</button>
         <button id="btn-camera-off" class="btn btn--secondary">⏹ Spegni camera</button>
+        <button id="btn-camera-fullscreen" class="btn btn--secondary">⛶ Schermo intero</button>
       </div>
     </section>
+    </div>
+    <div class="layout-panels">
     <!-- ── Stato stampa ────────────────────────────────────── -->
     <section class="card card--status">
       <h2>Stato stampa</h2>
@@ -125,6 +130,7 @@
       </div>
       <div id="upload-message" class="ctrl-message"></div>
     </section>
+    </div>
   </main>
   <footer>
     <span id="last-update">Non ancora aggiornato</span>
